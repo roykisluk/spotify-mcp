@@ -26,3 +26,6 @@ Credentials live in `spotify-config.json` (gitignored, mode 600). Rebuild after 
   redirect host to `127.0.0.1`.
 - **Also:** the upstream README says Spotify Premium is required. That is true only for the playback
   tools; playlist create/add works on a free account.
+- **2026-11-19 — removed from Claude Code (user scope, Mac)** after 0 calls in 30 days (usage.roykisluk.com audit);
+  its tool names were loaded into every session for nothing. Entry saved in `claude-mcp-entry.json`. Restore:
+  `claude mcp add-json spotify -s user "$(cat claude-mcp-entry.json)"`, then restart Claude Code.
