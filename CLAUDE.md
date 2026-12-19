@@ -29,3 +29,9 @@ Credentials live in `spotify-config.json` (gitignored, mode 600). Rebuild after 
 - **2026-11-19 — removed from Claude Code (user scope, Mac)** after 0 calls in 30 days (usage.roykisluk.com audit);
   its tool names were loaded into every session for nothing. Entry saved in `claude-mcp-entry.json`. Restore:
   `claude mcp add-json spotify -s user "$(cat claude-mcp-entry.json)"`, then restart Claude Code.
+- **2026-12-19 — restoring on Ubuntu.** Merged 16 upstream commits (`git merge upstream/main`) and built here.
+  `git sync` cannot push a merge of upstream: its rebase replays the upstream commits and hits a conflict on
+  `c598a9e`. The fork had not moved, so a plain `git push` was used (Roy approved, this once).
+  `spotify-config.json` exists only on the Mac; a one-off systemd timer (`spotify-creds.timer`, 2026-12-20 10:00)
+  copies it over, registers the server and reports on Matrix. Delete that timer/service and
+  `~/.local/state/spotify-mcp-fetch/` once it has run.
