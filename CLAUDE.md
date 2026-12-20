@@ -35,3 +35,9 @@ Credentials live in `spotify-config.json` (gitignored, mode 600). Rebuild after 
   `spotify-config.json` exists only on the Mac; a one-off systemd timer (`spotify-creds.timer`, 2026-12-20 10:00)
   copies it over, registers the server and reports on Matrix. Delete that timer/service and
   `~/.local/state/spotify-mcp-fetch/` once it has run.
+- **2026-12-20 — Ubuntu setup "FAILED: test call got no answer" was a false alarm.** Symptom: the one-off
+  `spotify-creds` timer on Ubuntu copied the credentials and registered the server, then reported failure.
+  Cause: its smoke test piped three JSON-RPC lines with `printf | node build/index.js`; stdin closed at once, so
+  the server exited while `getMyPlaylists` was still refreshing the token, and no `id:2` reply came back.
+  Fix: keep stdin open (`{ printf …; sleep 15; } | node …`) — the call then answers fine (129 playlists).
+  The one-off units and `~/.local/state/spotify-mcp-fetch` were removed after.
