@@ -41,3 +41,5 @@ Credentials live in `spotify-config.json` (gitignored, mode 600). Rebuild after 
   the server exited while `getMyPlaylists` was still refreshing the token, and no `id:2` reply came back.
   Fix: keep stdin open (`{ printf …; sleep 15; } | node …`) — the call then answers fine (129 playlists).
   The one-off units and `~/.local/state/spotify-mcp-fetch` were removed after.
+- **2026-12-20 — claude.ai Spotify connector removed from the account** (Roy's choice) so it no longer duplicates
+  the local server's tools. Account-wide: the Mac has no Spotify tools until the local server is re-added there.
